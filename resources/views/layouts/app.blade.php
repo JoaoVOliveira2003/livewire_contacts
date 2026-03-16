@@ -5,12 +5,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title ?? config('app.name') }}</title>
-    <link rel="stylesheet" href="favicon.ico" type="image/x-con" href="{{asset('assets/images/favicon.png')}}">    
-    <link rel="stylesheet" href="{{asset('assets/bootstrap/bootstrap.min.css')}}">
+    <link rel="icon" href="{{ asset('assets/images/favicon.png') }}">
+    <link rel="stylesheet" href="{{ asset('assets/bootstrap/bootstrap.min.css') }}">
+    
+    @livewireStyles
 </head>
 
 <body>
     {{ $slot }}
-    <link rel="stylesheet" href="{{asset('assets/bootstrap/bootstrap.bundle.min.js')}}">
+    <script src="{{ asset('assets/bootstrap/bootstrap.bundle.min.js') }}"></script>
+    @livewireScripts
+
 </body>
 </html>

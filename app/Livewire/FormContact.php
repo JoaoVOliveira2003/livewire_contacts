@@ -18,16 +18,18 @@ class FormContact extends Component
 
     public function newContact()
     {
-        $this->validate();    
-       
-        Contact::firstOrCreate(
-            [
-                'name'=>$this->name,
-                'email'=>$this->email,
-                'phone'=>$this->phone,
-            ]
-        );
-    
+        $this->validate();
+
+        Contact::firstOrCreate([
+            'name' => $this->name,
+            'email' => $this->email,
+            'phone' => $this->phone,
+        ]);
+
+        session()->flash('success', 'Contato criado com sucesso!');
+        
+        $this->dispatch('contactAdded');
+
         $this->reset();
     }
 
