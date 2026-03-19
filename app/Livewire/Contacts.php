@@ -1,31 +1,34 @@
 <?php
 
-namespace App\Livewire;
-
 use Livewire\Component;
-use App\Models\Contact;
+use Livewire\WithPagination;
 use Livewire\Attributes\On;
+use App\Models\Contact;
 
 class Contacts extends Component
 {
-    public $contacts;
+    use WithPagination;
 
-    public function mount(){
-        $this->updateContacts();
-    }
+    public string $search = '';
+    public int $contactsPerPage = 5;
 
+    protected $paginationTheme = 'bootstrap';
     #[On('contactAdded')]
-    public function contactAdded(){
-        $this->updateContacts();
+    public function contactAdded(){}
+
+public function render()
+{
+    if ($this->search) {
+        $contacts = Contact::where('name', 'like', '%' . $this->search . '%')
+            ->orWhere('email', 'like', '%' . $this->search . '%')
+            ->orWhere('phone', 'like', '%' . $this->search . '%')
+            ->paginate($this->contactsPerPage);
+    } else {
+        $contacts = Contact::paginate($this->contactsPerPage);
     }
 
-    private function updateContacts(){
-      $this->contacts = Contact::all();
-    }
-
-    
-    public function render()
-    {
-        return view('livewire.contacts');
-    }
+    return view('livewire.contacts', [
+        'contacts' => $contacts,
+    ]);
+}
 }
